@@ -1,65 +1,66 @@
-# FRC Scouting App
+<div align="center">
 
-This is a simple web-based scouting application designed for First Robotics Competition (FRC) teams. It allows you to quickly and efficiently collect match data and save it directly to a Google Sheet, with an offline backup option using QR codes.
+<img src="docs/assets/banner.svg" alt="Scouting 2025 Offseason" width="100%">
 
-## Features
+### App de scouting FRC 2025 (REEFSCAPE) que guarda cada partido en Google Sheets, con QR de respaldo
 
-* **Simple Data Entry:** A clean and easy-to-use form to log key metrics during a match.
+![Estado](https://img.shields.io/badge/estado-terminado_sep_2025-6b7280?style=for-the-badge)
+![Apps Script](https://img.shields.io/badge/Google_Apps_Script-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML_+_Tailwind-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![Panteras](https://img.shields.io/badge/FRC-Panteras_2283-111?style=for-the-badge)
 
-* **Google Sheet Integration:** Automatically sends scouting data to a linked Google Sheet for centralized storage and analysis.
+</div>
 
-* **Offline Support:** Generates a QR code with the scouting data on submission, providing a reliable backup for use in areas with poor or no Wi-Fi.
+---
 
-* **Data Viewer:** A built-in table to view previously submitted data directly within the app.
+## 📑 Índice
+- [Qué es](#-qué-es)
+- [Inicio rápido](#-inicio-rápido)
+- [Datos que registra](#-datos-que-registra)
+- [Estructura](#-estructura)
+- [Para Claude y otras IAs](#-para-claude-y-otras-ias)
+- [Licencia](#-licencia)
 
-## Setup Instructions
+## 🎯 Qué es
+Formulario web para el offseason 2025 de Panteras 2283: el scouter llena partido, equipo y puntos; al enviar, los datos van a una hoja de Google por un Web App de Apps Script y se genera un **QR de respaldo** por si no hay Wi-Fi. También muestra la tabla de lo enviado, exporta y limpia datos.
 
-To get this app running, you need two main components: the web app (`index.html`) and the Google Apps Script (`scouting_script.gs`).
+```mermaid
+flowchart LR
+  S[Scouter] --> H[main.html<br/>formulario]
+  H -- POST --> G[main.gs · doPost]
+  G --> T[(Hoja 'Scouting Data')]
+  H -- GET --> D[main.gs · doGet] --> H
+  H -- sin red --> Q[QR de respaldo]
+```
 
-### 1. Google Sheet and Apps Script
+## 🚀 Inicio rápido
+1. Crea una Google Sheet con una pestaña llamada **`Scouting Data`**.
+2. *Extensiones → Apps Script*: pega el contenido de **`main.gs`** y guarda.
+3. *Implementar → Nueva implementación → Aplicación web*: ejecutar como **Yo**, acceso **Cualquier usuario**. Copia la URL.
+4. En **`main.html`** cambia `const SCRIPT_URL = "YOUR URL HERE";` por esa URL.
+5. Abre `main.html` en el navegador (o publícalo) y empieza a registrar.
 
-1. **Create a new Google Sheet** and name it `FRC Scouting Data`.
+> La URL del Web App acepta datos de cualquiera que la tenga: no la publiques en un repo público.
 
-2. In this sheet, create a new tab and name it **Scouting Data**.
+## 📊 Datos que registra
+| Fase | Campos |
+|---|---|
+| Identificación | fecha (auto), partido, número de equipo, iniciales |
+| Autónomo | Coral L1–L4, Algae, comentarios |
+| Teleop | Coral L1–L4, Algae, Processor, Algae en reef |
+| Endgame | Deep / Shallow / DNC |
+| Notas | comentarios generales |
 
-3. In the Google Sheet menu, go to **Extensions** > **Apps Script**.
+## 🗂️ Estructura
+```
+main.html       formulario, tabla de datos y QR (Tailwind + qrcodejs por CDN)
+main.gs         Apps Script: doPost guarda fila, doGet devuelve los datos
+docs/assets/    banner del README
+tools/mapa.py   mapa del repo para Claude (MAPA.md)
+```
 
-4. Copy the code from the `scouting_script.gs` file and paste it into the script editor.
+## 🤖 Para Claude y otras IAs
+Lee [`MAPA.md`](MAPA.md) y [`CLAUDE.md`](CLAUDE.md). Proyecto terminado (último cambio 1 sep 2025).
 
-5. Click the **Save project** icon.
-
-6. **Deploy the script as a Web App:**
-
-   * Click the **Deploy** dropdown > **New deployment**.
-
-   * Set the "Type" to **Web app**.
-
-   * Set **"Execute as"** to **"Me"**.
-
-   * Set **"Who has access"** to **"Anyone"**.
-
-   * Click **Deploy** and authorize the script when prompted.
-
-   * **Copy the new Web app URL.** This is your unique API endpoint.
-
-### 2. The Web App (`index.html`)
-
-1. Open the `index.html` file in a text editor.
-
-2. Find the line that says `const SCRIPT_URL = "...";`.
-
-3. Replace the placeholder URL with the URL you copied from your Google Apps Script deployment.
-
-4. Save the `index.html` file. You can now open this file directly in any modern web browser to use the app.
-
-## How to Use
-
-1. **Fill out the form** with the match number, team number, and all scouting metrics.
-
-2. Click the **"Submit & Save"** button.
-
-3. The data will be automatically sent to your Google Sheet. A QR code will also be generated as a backup.
-
-4. Click **"View All Data"** to see a table of your scouting entries.
-
-5. Click **"New Entry"** (on the QR code screen) or **"Back to Form"** (on the data table screen) to return to the scouting form.
+## 📄 Licencia
+Sin licencia publicada. © 2025 Carlos Emiliano Escamilla Garibay · Panteras 2283.
