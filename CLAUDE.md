@@ -1,6 +1,6 @@
 # Reglas para Claude
 
-Español de México, directo y corto.
+Respuestas a Charles: español de México, directas y cortas. README y docs: completos y profesionales, para quien los lea.
 
 ## Qué es
 App de scouting FRC 2025 (REEFSCAPE) de Panteras 2283, offseason: `main.html` (formulario) envía a `main.gs` (Google Apps Script, `doPost`/`doGet`) que escribe en la pestaña `Scouting Data`. Proyecto terminado (sep 2025). No subas la URL real del Web App (`SCRIPT_URL`): el repo es público.
